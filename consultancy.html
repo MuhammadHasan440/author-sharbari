@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultancy & Coaching | Sharbari Ahmed</title>
+    <meta name="description" content="Screenwriting and fiction consulting services, workshops, and one-on-one coaching with Sharbari Ahmed.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Sidebar Styles matching about.html */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 350px;
+            height: 100%;
+            background-color: #fff;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
+            transition: right 0.3s ease-in-out;
+            z-index: 1000;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .sidebar.active {
+            right: 0;
+        }
+        
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        
+        .sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        
+        .sidebar-header .branding h2 {
+            margin: 0 0 5px 0;
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            color: #333;
+        }
+        
+        .sidebar-header .branding .tagline {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .sidebar-close {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #666;
+            line-height: 1;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .sidebar-close:hover {
+            color: #333;
+        }
+        
+        .sidebar-nav {
+            flex: 1;
+            padding: 20px;
+        }
+        
+        .sidebar-nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .sidebar-nav li {
+            margin-bottom: 10px;
+        }
+        
+        .sidebar-nav a {
+            display: block;
+            padding: 12px 15px;
+            text-decoration: none;
+            color: #333;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+            border-radius: 5px;
+        }
+        
+        .sidebar-nav a:hover {
+            background-color: #f5f5f5;
+            color: #000;
+        }
+        
+        .sidebar-nav a.active {
+            background-color: #f0f0f0;
+            color: #000;
+            font-weight: 500;
+        }
+        
+        .sidebar-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            text-align: center;
+        }
+        
+        .sidebar-footer p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+        
+        /* Update menu toggle button */
+        .menu-toggle {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #333;
+            display: none;
+            z-index: 100;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .main-nav {
+                display: none;
+            }
+            
+            .sidebar {
+                width: 320px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .sidebar {
+                width: 85%;
+                right: -85%;
+            }
+            
+            .sidebar-header {
+               padding-top: 77px;
+            }
+            
+            .sidebar-nav {
+                padding: 15px;
+            }
+            
+            .sidebar-footer {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay"></div>
+    
+    <!-- Sidebar Navigation (matching about.html structure) -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="branding">
+                <h2>Sharbari Ahmed</h2>
+                <p class="tagline">Writer. Filmmaker. Speaker.</p>
+            </div>
+            <button class="sidebar-close" aria-label="Close menu">×</button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="about.html">About</a></li>
+                <li><a href="books.html">Books</a></li>
+                <li><a href="awards.html">Awards</a></li>
+                <li><a href="press.html">Press</a></li>
+                <li><a href="films.html">Films & Talks</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="testimonials.html">Testimonials</a></li>
+                <li><a href="consultancy.html" class="active">Consultancy</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <p>Challenging the stories we inherit—and who gets to tell them.</p>
+        </div>
+    </aside>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-content">
+            <div class="branding">
+                <h1><a href="about.html">Sharbari Ahmed</a></h1>
+                <p class="tagline">Writer. Filmmaker. Speaker.</p>
+            </div>
+            <button class="menu-toggle" aria-label="Open menu">☰</button>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="books.html">Books</a></li>
+                    <li><a href="awards.html">Awards</a></li>
+                    <li><a href="press.html">Press</a></li>
+                    <li><a href="films.html">Films & Talks</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="testimonials.html">Testimonials</a></li>
+                    <li><a href="consultancy.html" class="active">Consultancy</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="section-padding">
+            <div class="container">
+                <h1 style="
+    margin-top: 30px;" class="fade-in">Consultancy & Coaching</h1>
+                <p class="page-intro fade-in">One-on-one coaching, manuscript consultation, and specialized workshops drawing from Sharbari Ahmed's experience as a published author, screenwriter, and creative writing instructor.</p>
+                
+                <!-- Services Overview -->
+                <div class="services-overview fade-in">
+                    <div class="services-intro">
+                        <h2><i class="fas fa-hands-helping"></i> Personalized Writing Guidance</h2>
+                        <p>With over two decades of experience across multiple writing disciplines—fiction, nonfiction, screenwriting, and playwriting—Sharbari offers tailored guidance to help writers develop their craft, complete projects, and navigate the publishing and entertainment industries.</p>
+                        
+                        <div class="expertise-areas">
+                            <h3>Areas of Expertise</h3>
+                            <div class="expertise-grid">
+                                <div class="expertise-item">
+                                    <i class="fas fa-book-open"></i>
+                                    <h4>Fiction Manuscripts</h4>
+                                    <p>Novels, short stories, story collections</p>
+                                </div>
+                                <div class="expertise-item">
+                                    <i class="fas fa-film"></i>
+                                    <h4>Screenwriting</h4>
+                                    <p>Features, TV pilots, adaptation</p>
+                                </div>
+                                <div class="expertise-item">
+                                    <i class="fas fa-theater-masks"></i>
+                                    <h4>Playwriting</h4>
+                                    <p>Stage plays, dramatic structure</p>
+                                </div>
+                                <div class="expertise-item">
+                                    <i class="fas fa-user-edit"></i>
+                                    <h4>Creative Process</h4>
+                                    <p>Overcoming blocks, developing routine</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pricing Tiers -->
+                <div class="pricing-section fade-in">
+                    <h2><i class="fas fa-tags"></i> Consultation Options</h2>
+                    <p class="pricing-intro">Choose the level of engagement that matches your project needs and goals. All consultations include detailed written feedback and a follow-up discussion.</p>
+                    
+                    <div class="pricing-tiers">
+                        <div class="pricing-tier">
+                            <div class="tier-header">
+                                <h3>Manuscript Review</h3>
+                                <div class="tier-price">Starting at $450</div>
+                                <p class="tier-description">Comprehensive feedback on completed or near-complete manuscripts</p>
+                            </div>
+                            <ul class="tier-features">
+                                <li><i class="fas fa-check"></i> Detailed editorial letter (5-7 pages)</li>
+                                <li><i class="fas fa-check"></i> Chapter/scene-level comments</li>
+                                <li><i class="fas fa-check"></i> Character and plot analysis</li>
+                                <li><i class="fas fa-check"></i> Strengths and areas for development</li>
+                                <li><i class="fas fa-check"></i> 60-minute follow-up consultation</li>
+                                <li><i class="fas fa-check"></i> Reading notes on up to 300 pages</li>
+                            </ul>
+                            <div class="tier-cta">
+                                <a href="contact.html?service=manuscript" class="btn">Inquire About Manuscript Review</a>
+                            </div>
+                        </div>
+                        
+                        <div class="pricing-tier featured">
+                            <div class="tier-badge">Most Popular</div>
+                            <div class="tier-header">
+                                <h3>Ongoing Coaching</h3>
+                                <div class="tier-price">$850 / month</div>
+                                <p class="tier-description">Monthly support for writers developing projects</p>
+                            </div>
+                            <ul class="tier-features">
+                                <li><i class="fas fa-check"></i> Four 60-minute sessions per month</li>
+                                <li><i class="fas fa-check"></i> Weekly writing assignments and feedback</li>
+                                <li><i class="fas fa-check"></i> Reading and critique of up to 50 pages monthly</li>
+                                <li><i class="fas fa-check"></i> Goal setting and accountability structure</li>
+                                <li><i class="fas fa-check"></i> Email support between sessions</li>
+                                <li><i class="fas fa-check"></i> Resource recommendations and exercises</li>
+                            </ul>
+                            <div class="tier-cta">
+                                <a href="contact.html?service=coaching" class="btn btn-featured">Book a Discovery Call</a>
+                            </div>
+                        </div>
+                        
+                        <div class="pricing-tier">
+                            <div class="tier-header">
+                                <h3>Single Session</h3>
+                                <div class="tier-price">$225</div>
+                                <p class="tier-description">Focused consultation on specific writing challenges</p>
+                            </div>
+                            <ul class="tier-features">
+                                <li><i class="fas fa-check"></i> 90-minute focused consultation</li>
+                                <li><i class="fas fa-check"></i> Review of up to 25 pages in advance</li>
+                                <li><i class="fas fa-check"></i> Targeted feedback on specific issues</li>
+                                <li><i class="fas fa-check"></i> Strategy for next steps</li>
+                                <li><i class="fas fa-check"></i> Written summary of discussion</li>
+                                <li><i class="fas fa-check"></i> Ideal for concept development or revision planning</li>
+                            </ul>
+                            <div class="tier-cta">
+                                <a href="contact.html?service=session" class="btn">Book a Single Session</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="pricing-note">
+                        <p><strong>Note:</strong> Custom packages and group workshop rates are available for writing groups, organizations, or academic programs. <a href="contact.html">Contact directly</a> to discuss tailored options.</p>
+                    </div>
+                </div>
+                
+                <!-- Workshop Offerings -->
+                <div class="workshops-section fade-in">
+                    <h2><i class="fas fa-users"></i> Workshops & Group Sessions</h2>
+                    <div class="workshop-items">
+                        <div class="workshop-item">
+                            <h3>Screenwriting Fundamentals</h3>
+                            <p class="workshop-duration">6-week workshop</p>
+                            <p>Learn the essentials of screenplay structure, character development, dialogue, and formatting. Includes analysis of successful scripts and practical writing exercises.</p>
+                            <ul class="workshop-highlights">
+                                <li>Three-act structure and beat sheets</li>
+                                <li>Writing visually: show vs. tell</li>
+                                <li>Industry standards and expectations</li>
+                                <li>Pitching and presenting your work</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="workshop-item">
+                            <h3>Short Story Intensive</h3>
+                            <p class="workshop-duration">4-week workshop</p>
+                            <p>Focus on crafting compelling short fiction, from initial concept to polished submission. Emphasis on voice, economy of language, and emotional impact.</p>
+                            <ul class="workshop-highlights">
+                                <li>Finding and developing story ideas</li>
+                                <li>Effective beginnings and endings</li>
+                                <li>Revision strategies for short form</li>
+                                <li>Submission process for literary journals</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="workshop-item">
+                            <h3>Writing Diaspora Narratives</h3>
+                            <p class="workshop-duration">Special topic workshop</p>
+                            <p>Explore the particular challenges and opportunities of writing from immigrant, cross-cultural, or diaspora perspectives. Balance personal experience with universal themes.</p>
+                            <ul class="workshop-highlights">
+                                <li>Authenticity vs. representation</li>
+                                <li>Navigating multiple cultural contexts</li>
+                                <li>Historical research and personal memory</li>
+                                <li>Avoiding stereotypes and clichés</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="workshop-cta">
+                        <p>Workshops are offered periodically throughout the year. Join the <a href="https://sharbariahmed.substack.com" target="_blank">Substack newsletter</a> for announcements about upcoming workshop dates and registration.</p>
+                        <a href="contact.html?interest=workshop" class="btn"><i class="fas fa-calendar-alt"></i> Express Interest in Workshops</a>
+                    </div>
+                </div>
+                
+                <!-- Testimonials Integration -->
+                <div class="consultancy-testimonials fade-in">
+                    <h2><i class="fas fa-star"></i> What Writers Say</h2>
+                    <div class="testimonial-highlights">
+                        <div class="testimonial-quote">
+                            <blockquote>
+                                "Sharbari's feedback on my novel manuscript was transformative. She identified the core themes I was struggling to articulate and provided concrete strategies to strengthen the narrative. Her insight comes from deep experience across multiple writing forms."
+                            </blockquote>
+                            <cite>— Novelist, working on second book</cite>
+                        </div>
+                        
+                        <div class="testimonial-quote">
+                            <blockquote>
+                                "The screenwriting coaching helped me structure my pilot script in a way that got it noticed. Sharbari understands both the creative and business sides of writing for television, which is invaluable."
+                            </blockquote>
+                            <cite>— Emerging screenwriter</cite>
+                        </div>
+                    </div>
+                    <div class="more-testimonials">
+                        <a href="testimonials.html" class="btn btn-secondary"><i class="fas fa-comments"></i> Read More Testimonials</a>
+                    </div>
+                </div>
+                
+                <!-- Booking Process -->
+                <div class="booking-process fade-in">
+                    <h2><i class="fas fa-calendar-check"></i> How to Book a Session</h2>
+                    <div class="process-steps">
+                        <div class="process-step">
+                            <div class="step-number">1</div>
+                            <h4>Initial Inquiry</h4>
+                            <p>Use the contact form to describe your project, goals, and preferred type of consultation.</p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">2</div>
+                            <h4>Discovery Call</h4>
+                            <p>A complimentary 20-minute conversation to ensure the fit is right for both parties.</p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">3</div>
+                            <h4>Agreement & Scheduling</h4>
+                            <p>Formal agreement on scope, timeline, and payment. Scheduling of first session.</p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">4</div>
+                            <h4>Begin Working</h4>
+                            <p>Submission of materials and commencement of the consultation or coaching relationship.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="final-cta">
+                        <h3>Ready to Develop Your Writing?</h3>
+                        <p>Whether you're beginning a new project, revising a manuscript, or navigating the publishing or entertainment industries, personalized guidance can help you reach your goals.</p>
+                        <a href="contact.html" class="btn btn-large"><i class="fas fa-paper-plane"></i> Begin Your Consultation Inquiry</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-branding">
+                    <h3>Sharbari Ahmed</h3>
+                    <p>Writer. Filmmaker. Speaker.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="contact.html">Contact</a>
+                    <a href="press.html">Press Kit</a>
+                    <a href="consultancy.html">Consulting</a>
+                </div>
+                <div class="footer-social">
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://sharbariahmed.substack.com" target="_blank" aria-label="Substack"><i class="fas fa-newspaper"></i></a>
+                </div>
+            </div>
+            <p class="copyright">&copy; 2025 Sharbari Ahmed. All rights reserved.</p>
+            <p class="footer-tagline">Challenging the stories we inherit—and who gets to tell them.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sidebar Toggle Functionality matching about.html structure
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const closeSidebar = document.querySelector('.sidebar-close');
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.querySelector('.sidebar-overlay');
+            const sidebarLinks = document.querySelectorAll('.sidebar-nav a');
+            
+            // Open sidebar
+            menuToggle.addEventListener('click', function() {
+                sidebar.classList.add('active');
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            // Close sidebar
+            function closeSidebarFunc() {
+                sidebar.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+            
+            closeSidebar.addEventListener('click', closeSidebarFunc);
+            overlay.addEventListener('click', closeSidebarFunc);
+            
+            // Close sidebar when clicking on a link
+            sidebarLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    // Only close if not opening in a new tab
+                    if (!this.target || this.target !== '_blank') {
+                        closeSidebarFunc();
+                    }
+                });
+            });
+            
+            // Close sidebar with Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && sidebar.classList.contains('active')) {
+                    closeSidebarFunc();
+                }
+            });
+            
+            // Highlight active page in sidebar
+            const currentPage = window.location.pathname.split('/').pop();
+            sidebarLinks.forEach(link => {
+                const linkPage = link.getAttribute('href');
+                if (linkPage === currentPage) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Hide sidebar on window resize if screen is large enough
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 992 && sidebar.classList.contains('active')) {
+                    closeSidebarFunc();
+                }
+            });
+        });
+    </script>
+    <script src="js/main.js"></script>
+</body>
+</html>

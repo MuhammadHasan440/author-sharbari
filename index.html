@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sharbari Ahmed | Writer. Filmmaker. Speaker.</title>
+    <meta name="description" content="Internationally published author, filmmaker, and speaker challenging the stories we inherit and who gets to tell them.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="splash-screen">
+    <!-- Header for splash screen (minimal) -->
+    <header class="site-header splash-header">
+        <div class="container header-content">
+            <div class="branding">
+                <h1>Sharbari Ahmed</h1>
+                <p class="tagline">Writer. Filmmaker. Speaker.</p>
+            </div>
+            <button class="menu-toggle" aria-label="Open menu">☰</button>
+        </div>
+    </header>
+
+    <main class="splash-container">
+        <div class="splash-content fade-in">
+            <h1 class="splash-title">Sharbari Ahmed</h1>
+            <p class="splash-subtitle">Writer. Filmmaker. Speaker.</p>
+            <p class="splash-tagline">Challenging the stories we inherit—and who gets to tell them.</p>
+            <div class="redirect-notice">
+                <div class="spinner"></div>
+                <p>Redirecting to About page...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar-overlay"></div>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="branding">
+                <h2>Sharbari Ahmed</h2>
+                <p class="tagline">Writer. Filmmaker. Speaker.</p>
+            </div>
+            <button class="sidebar-close" aria-label="Close menu">×</button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="about.html">About</a></li>
+                <li><a href="books.html">Books</a></li>
+                <li><a href="awards.html">Awards</a></li>
+                <li><a href="press.html">Press</a></li>
+                <li><a href="films.html">Films & Talks</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="testimonials.html">Testimonials</a></li>
+                <li><a href="consultancy.html">Consultancy</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <p>Challenging the stories we inherit—and who gets to tell them.</p>
+        </div>
+    </aside>
+    
+    <script src="js/main.js"></script>
+    <script>
+        // Auto-redirect after 2.5 seconds
+        setTimeout(function() {
+            window.location.href = 'about.html';
+        }, 4500);
+
+        // Prevent sidebar from interfering with redirect
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebarLinks = document.querySelectorAll('.sidebar-nav a');
+            const menuToggle = document.querySelector('.menu-toggle');
+            const sidebarOverlay = document.querySelector('.sidebar-overlay');
+            const sidebarClose = document.querySelector('.sidebar-close');
+            
+            let redirectInProgress = false;
+
+            function openSidebar() {
+                document.querySelector('.sidebar').classList.add('active');
+                sidebarOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeSidebar() {
+                document.querySelector('.sidebar').classList.remove('active');
+                sidebarOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            // Open sidebar
+            if (menuToggle) {
+                menuToggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    openSidebar();
+                });
+            }
+
+            // Close sidebar
+            if (sidebarClose) {
+                sidebarClose.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    closeSidebar();
+                });
+            }
+
+            if (sidebarOverlay) {
+                sidebarOverlay.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    closeSidebar();
+                });
+            }
+
+            // Handle sidebar link clicks
+            sidebarLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    if (!redirectInProgress) {
+                        redirectInProgress = true;
+                        const href = this.getAttribute('href');
+                        closeSidebar();
+                        
+                        // Small delay to allow sidebar animation to complete
+                        setTimeout(() => {
+                            window.location.href = href;
+                        }, 300);
+                    }
+                });
+            });
+
+            // Close sidebar with Escape key
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape' && document.querySelector('.sidebar').classList.contains('active')) {
+                    closeSidebar();
+                }
+            });
+
+            // Prevent clicks inside sidebar from closing it
+            document.querySelector('.sidebar').addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Sharbari Ahmed</title>
+    <meta name="description" content="Contact Sharbari Ahmed for speaking engagements, consulting, media inquiries, and general correspondence.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Sidebar Styles matching about.html */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 350px;
+            height: 100%;
+            background-color: #fff;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
+            transition: right 0.3s ease-in-out;
+            z-index: 1000;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .sidebar.active {
+            right: 0;
+        }
+        
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        
+        .sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        
+        .sidebar-header .branding h2 {
+            margin: 0 0 5px 0;
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            color: #333;
+        }
+        
+        .sidebar-header .branding .tagline {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .sidebar-close {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #666;
+            line-height: 1;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .sidebar-close:hover {
+            color: #333;
+        }
+        
+        .sidebar-nav {
+            flex: 1;
+            padding: 20px;
+        }
+        
+        .sidebar-nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .sidebar-nav li {
+            margin-bottom: 10px;
+        }
+        
+        .sidebar-nav a {
+            display: block;
+            padding: 12px 15px;
+            text-decoration: none;
+            color: #333;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+            border-radius: 5px;
+        }
+        
+        .sidebar-nav a:hover {
+            background-color: #f5f5f5;
+            color: #000;
+        }
+        
+        .sidebar-nav a.active {
+            background-color: #f0f0f0;
+            color: #000;
+            font-weight: 500;
+        }
+        
+        .sidebar-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            text-align: center;
+        }
+        
+        .sidebar-footer p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+        
+        /* Update menu toggle button */
+        .menu-toggle {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #333;
+            display: none;
+            z-index: 100;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .main-nav {
+                display: none;
+            }
+            
+            .sidebar {
+                width: 320px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .sidebar {
+                width: 85%;
+                right: -85%;
+            }
+            
+            .sidebar-header {
+                padding-top: 70px;
+            }
+            
+            .sidebar-nav {
+                padding: 15px;
+            }
+            
+            .sidebar-footer {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay"></div>
+    
+    <!-- Sidebar Navigation (matching about.html structure) -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="branding">
+                <h2>Sharbari Ahmed</h2>
+                <p class="tagline">Writer. Filmmaker. Speaker.</p>
+            </div>
+            <button class="sidebar-close" aria-label="Close menu">×</button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="about.html">About</a></li>
+                <li><a href="books.html">Books</a></li>
+                <li><a href="awards.html">Awards</a></li>
+                <li><a href="press.html">Press</a></li>
+                <li><a href="films.html">Films & Talks</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="testimonials.html">Testimonials</a></li>
+                <li><a href="consultancy.html">Consultancy</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <p>Challenging the stories we inherit—and who gets to tell them.</p>
+        </div>
+    </aside>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-content">
+            <div class="branding">
+                <h1><a href="about.html">Sharbari Ahmed</a></h1>
+                <p class="tagline">Writer. Filmmaker. Speaker.</p>
+            </div>
+            <button class="menu-toggle" aria-label="Open menu">☰</button>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="books.html">Books</a></li>
+                    <li><a href="awards.html">Awards</a></li>
+                    <li><a href="press.html">Press</a></li>
+                    <li><a href="films.html">Films & Talks</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="testimonials.html">Testimonials</a></li>
+                    <li><a href="consultancy.html">Consultancy</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="section-padding">
+            <div class="container">
+                <h1 style="padding-top: 40px;" class="fade-in">Contact</h1>
+                <p class="page-intro fade-in">For speaking engagements, consulting inquiries, media requests, or general correspondence. Please use the appropriate contact method based on the nature of your inquiry.</p>
+                
+                <div class="contact-container">
+                    <!-- Contact Form -->
+                    <div class="contact-form-section fade-in">
+                        <h2><i class="fas fa-envelope"></i> Send a Message</h2>
+                        <p>For the fastest response, please use the contact form below. Be sure to include relevant details about your inquiry.</p>
+                        
+                        <form id="contactForm" class="contact-form">
+                            <div class="form-group">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="subject">Subject *</label>
+                                <select id="subject" name="subject" required>
+                                    <option value="" disabled selected>Select inquiry type</option>
+                                    <option value="speaking">Speaking Engagement Request</option>
+                                    <option value="consulting">Writing Consultation/Coaching</option>
+                                    <option value="media">Media/Press Inquiry</option>
+                                    <option value="rights">Rights & Permissions</option>
+                                    <option value="general">General Inquiry</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Message *</label>
+                                <textarea id="message" name="message" rows="6" required></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="attachment">Attachment (Optional)</label>
+                                <input type="file" id="attachment" name="attachment" accept=".pdf,.doc,.docx,.txt">
+                                <small class="file-note">For manuscript reviews or detailed inquiries only. Max file size: 5MB</small>
+                            </div>
+                            
+                            <div class="form-submit">
+                                <button type="submit" class="btn btn-large">
+                                    <i class="fas fa-paper-plane"></i> Send Message
+                                </button>
+                                <p class="form-note">* Required fields. Response typically within 3-5 business days.</p>
+                            </div>
+                        </form>
+                        
+                        <div id="formSuccess" class="success-message" style="display: none;">
+                            <div class="success-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h3>Message Sent Successfully</h3>
+                            <p>Thank you for your message. I will respond as soon as possible, typically within 3-5 business days.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Information & Other Methods -->
+                    <div class="contact-info-section fade-in">
+                        <div class="contact-methods">
+                            <h2><i class="fas fa-address-card"></i> Other Contact Methods</h2>
+                            
+                            <div class="contact-method">
+                                <div class="method-icon">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                                <div class="method-info">
+                                    <h3>Speaking & Event Inquiries</h3>
+                                    <p>For inquiries about speaking engagements, festival appearances, or panel participation.</p>
+                                    <a href="consultancy.html#speaking" class="method-link">View speaking information →</a>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-method">
+                                <div class="method-icon">
+                                    <i class="fas fa-user-edit"></i>
+                                </div>
+                                <div class="method-info">
+                                    <h3>Consulting & Coaching</h3>
+                                    <p>For information about writing consultation, manuscript review, or ongoing coaching.</p>
+                                    <a href="consultancy.html" class="method-link">View consulting services →</a>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-method">
+                                <div class="method-icon">
+                                    <i class="fas fa-newspaper"></i>
+                                </div>
+                                <div class="method-info">
+                                    <h3>Press & Media</h3>
+                                    <p>For interview requests, review copies, press kits, or media appearances.</p>
+                                    <a href="press.html" class="method-link">View press information →</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Email Information -->
+                        <div class="email-info">
+                            <h3><i class="fas fa-at"></i> Direct Email</h3>
+                            <p>For formal correspondence or if you prefer not to use the contact form:</p>
+                            <div class="email-placeholder">
+                                <code>contact@sharbariahmed.com</code>
+                                <small><em>(Note: This is a placeholder. Use the contact form for direct communication.)</em></small>
+                            </div>
+                        </div>
+                        
+                        <!-- Representation -->
+                        <div class="representation-info">
+                            <h3><i class="fas fa-handshake"></i> Representation</h3>
+                            <p>For literary, film/TV, or speaking representation inquiries:</p>
+                            <ul class="rep-list">
+                                <li><strong>Literary Agent:</strong> Contact for rights inquiries only</li>
+                                <li><strong>Speaking Bureau:</strong> Available for select engagements</li>
+                                <li><strong>Film/TV Rights:</strong> Handled through representation</li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Social Links -->
+                        <div class="contact-social">
+                            <h3><i class="fas fa-share-alt"></i> Connect Online</h3>
+                            <p>Follow for updates, writing, and occasional commentary:</p>
+                            <div class="social-links">
+                                <a href="https://sharbariahmed.substack.com" target="_blank" class="social-link" aria-label="Substack Newsletter">
+                                    <i class="fas fa-newspaper"></i>
+                                    <span>Substack</span>
+                                </a>
+                                <a href="#" class="social-link" aria-label="Twitter">
+                                    <i class="fab fa-twitter"></i>
+                                    <span>Twitter</span>
+                                </a>
+                                <a href="#" class="social-link" aria-label="Instagram">
+                                    <i class="fab fa-instagram"></i>
+                                    <span>Instagram</span>
+                                </a>
+                                <a href="#" class="social-link" aria-label="LinkedIn">
+                                    <i class="fab fa-linkedin"></i>
+                                    <span>LinkedIn</span>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- Response Time -->
+                        <div class="response-time">
+                            <h4><i class="far fa-clock"></i> Response Time</h4>
+                            <p>Please allow 3-5 business days for a response to inquiries. Consulting and speaking inquiries may have longer response times depending on schedule availability.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- FAQ Preview -->
+                <div class="faq-preview fade-in">
+                    <h2><i class="far fa-question-circle"></i> Frequently Asked Questions</h2>
+                    <div class="faq-items">
+                        <div class="faq-item">
+                            <h4>Do you accept unsolicited manuscripts?</h4>
+                            <p>For manuscript consultation services, please use the contact form and select "Writing Consultation/Coaching" as the subject. For traditional publishing submissions, please go through established literary agents.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h4>How do I book you for a speaking engagement?</h4>
+                            <p>Please use the contact form with "Speaking Engagement Request" as the subject. Include event details, date, location, audience size, and any specific topics of interest.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h4>Can you provide a blurb for my book?</h4>
+                            <p>Due to time constraints, blurb requests are typically only considered for writers with whom there is an existing professional relationship or whose work is a particularly strong fit.</p>
+                        </div>
+                    </div>
+                    <p class="faq-more">Have another question? Include it in your message via the contact form.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-branding">
+                    <h3>Sharbari Ahmed</h3>
+                    <p>Writer. Filmmaker. Speaker.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="contact.html">Contact</a>
+                    <a href="press.html">Press Kit</a>
+                    <a href="consultancy.html">Consulting</a>
+                </div>
+                <div class="footer-social">
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://sharbariahmed.substack.com" target="_blank" aria-label="Substack"><i class="fas fa-newspaper"></i></a>
+                </div>
+            </div>
+            <p class="copyright">&copy; 2025 Sharbari Ahmed. All rights reserved.</p>
+            <p class="footer-tagline">Challenging the stories we inherit—and who gets to tell them.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sidebar Toggle Functionality matching about.html structure
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const closeSidebar = document.querySelector('.sidebar-close');
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.querySelector('.sidebar-overlay');
+            const sidebarLinks = document.querySelectorAll('.sidebar-nav a');
+            
+            // Open sidebar
+            menuToggle.addEventListener('click', function() {
+                sidebar.classList.add('active');
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            // Close sidebar
+            function closeSidebarFunc() {
+                sidebar.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+            
+            closeSidebar.addEventListener('click', closeSidebarFunc);
+            overlay.addEventListener('click', closeSidebarFunc);
+            
+            // Close sidebar when clicking on a link
+            sidebarLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    // Only close if not opening in a new tab
+                    if (!this.target || this.target !== '_blank') {
+                        closeSidebarFunc();
+                    }
+                });
+            });
+            
+            // Close sidebar with Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && sidebar.classList.contains('active')) {
+                    closeSidebarFunc();
+                }
+            });
+            
+            // Highlight active page in sidebar
+            const currentPage = window.location.pathname.split('/').pop();
+            sidebarLinks.forEach(link => {
+                const linkPage = link.getAttribute('href');
+                if (linkPage === currentPage) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Hide sidebar on window resize if screen is large enough
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 992 && sidebar.classList.contains('active')) {
+                    closeSidebarFunc();
+                }
+            });
+        });
+    </script>
+    <script src="js/main.js"></script>
+    <script>
+        // Enhanced form handling for contact page
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactForm = document.getElementById('contactForm');
+            const formSuccess = document.getElementById('formSuccess');
+            
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Basic form validation
+                    const name = document.getElementById('name').value.trim();
+                    const email = document.getElementById('email').value.trim();
+                    const subject = document.getElementById('subject').value;
+                    const message = document.getElementById('message').value.trim();
+                    
+                    if (!name || !email || !subject || !message) {
+                        alert('Please fill in all required fields.');
+                        return;
+                    }
+                    
+                    // Simple email validation
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(email)) {
+                        alert('Please enter a valid email address.');
+                        return;
+                    }
+                    
+                    // File validation if a file is selected
+                    const fileInput = document.getElementById('attachment');
+                    if (fileInput.files.length > 0) {
+                        const file = fileInput.files[0];
+                        const fileSize = file.size / 1024 / 1024; // in MB
+                        const allowedTypes = ['application/pdf', 'application/msword', 
+                                            'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 
+                                            'text/plain'];
+                        
+                        if (fileSize > 5) {
+                            alert('File size must be less than 5MB.');
+                            return;
+                        }
+                        
+                        if (!allowedTypes.includes(file.type)) {
+                            alert('Please upload only PDF, Word, or text files.');
+                            return;
+                        }
+                    }
+                    
+                    // In a real implementation, you would send this data to a server
+                    // For now, we'll simulate a successful submission
+                    
+                    // Hide form, show success message
+                    contactForm.style.display = 'none';
+                    formSuccess.style.display = 'block';
+                    
+                    // Scroll to success message
+                    formSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    
+                    // In a real implementation, you would send the form data to a server here
+                    console.log('Form submitted with:', { name, email, subject, message });
+                });
+            }
+            
+            // Pre-fill subject if coming from another page with query parameter
+            const urlParams = new URLSearchParams(window.location.search);
+            const serviceParam = urlParams.get('service');
+            const interestParam = urlParams.get('interest');
+            
+            const subjectSelect = document.getElementById('subject');
+            if (subjectSelect) {
+                if (serviceParam === 'manuscript' || serviceParam === 'coaching' || serviceParam === 'session') {
+                    subjectSelect.value = 'consulting';
+                } else if (serviceParam === 'speaking') {
+                    subjectSelect.value = 'speaking';
+                } else if (interestParam === 'workshop') {
+                    subjectSelect.value = 'consulting';
+                    if (document.getElementById('message')) {
+                        document.getElementById('message').value = 'I am interested in workshop information. Please send details about upcoming workshops.\n\n';
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
